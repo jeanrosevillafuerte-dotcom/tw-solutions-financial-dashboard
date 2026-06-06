@@ -1,0 +1,25 @@
+name = "tw-solutions-financial-dashboard"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-01-15"
+
+[env.production]
+name = "tw-solutions-financial-dashboard-prod"
+routes = [
+  { pattern = "tw-solutions-dashboard.pages.dev" }
+]
+
+[env.staging]
+name = "tw-solutions-financial-dashboard-staging"
+routes = [
+  { pattern = "tw-solutions-staging.pages.dev" }
+]
+
+[[env.production.build.upload.rules]]
+type = "CompiledContentType"
+globs = ["*.wasm"]
+fallthrough = true
+
+[[env.production.build.upload.rules]]
+type = "Text"
+globs = ["**/*.js", "**/*.json"]
+fallthrough = true
